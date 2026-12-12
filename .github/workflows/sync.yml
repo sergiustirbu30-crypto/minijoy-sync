@@ -1,0 +1,46 @@
+name: Sincronizare rezervări
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'Reface toate paginile, nu doar cele afectate'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: minijoy-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sincronizează calendarul și formularele
+        run: node sync.mjs
+        env:
+          WPCOM_TOKEN: ${{ secrets.WPCOM_TOKEN }}
+          WPCOM_SITE: minijoy8.wordpress.com
+          FORCE_FULL: ${{ inputs.full }}
+
+      - name: Salvează starea
+        run: |
+          if ! git diff --quiet -- state.json; then
+            git config user.name "minijoy-sync"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state.json
+            git commit -m "Stare rezervări actualizată"
+            git push
+          fi
