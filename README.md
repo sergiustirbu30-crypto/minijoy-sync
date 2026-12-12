@@ -16,7 +16,7 @@ O dată pe săptămână (luni) și la început de lună se refac toate paginile
    - *Name*: `MiniJoy sync` · *Description*: orice · *Website URL*: `https://minijoy8.wordpress.com`
    - *Redirect URLs*: `http://localhost:8765/callback` · *Type*: **Web**
    - După creare, notează **Client ID** și **Client Secret**.
-2. **Token:** în folderul acesta rulează `node obtine-token.mjs`, introdu Client ID și Client Secret, aprobă accesul în browser și copiază tokenul afișat.
+2. **Token:** în folderul acesta rulează `node --use-system-ca obtine-token.mjs`, copiază Client Secret-ul (scriptul îl preia singur din clipboard), aprobă accesul în browser; tokenul ajunge în clipboard, fără să fie afișat.
 3. **GitHub:** în repository → *Settings → Secrets and variables → Actions → New repository secret*: nume `WPCOM_TOKEN`, valoare = tokenul.
 4. **Test:** *Actions → Sincronizare rezervări → Run workflow*. Rularea trebuie să se termine cu bifă verde.
 
