@@ -59,7 +59,11 @@ function mondayOf(today) {
 }
 
 async function main() {
-  if (!TOKEN) throw new Error('Lipsește secretul WPCOM_TOKEN.');
+  if (!TOKEN) {
+    // Încă neconfigurat: avertizare vizibilă în GitHub, fără e-mailuri de eroare la fiecare 15 minute.
+    console.log('::warning::Lipsește secretul WPCOM_TOKEN – sincronizarea nu a rulat. Vezi README, pașii 2–3.');
+    return;
+  }
   const today = core.todayInBucharest();
   const firstBookable = core.dateKey(core.addDays(today, 1));
   const state = readState();
